@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Conquering the Semester Final</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8edf2;--card:#fafcfd;--ink:#101c2e;--mute:#5d6b80;--line:#d3dbe5;--acc:#2b4acb;--accT:#fff;--gold:#b97d00;--ok:#1f8a5b;--bad:#c2412d;--r:14px;
+--fh:'Bricolage Grotesque',Georgia,serif;--fb:'Figtree',system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1220;--card:#131d31;--ink:#e6ecf5;--mute:#8d9bb2;--line:#25324b;--acc:#7d96ff;--accT:#0b1220;--gold:#f0b429;--ok:#4fd1a0;--bad:#ff8a73}}
+:root[data-theme="dark"]{--bg:#0b1220;--card:#131d31;--ink:#e6ecf5;--mute:#8d9bb2;--line:#25324b;--acc:#7d96ff;--accT:#0b1220;--gold:#f0b429;--ok:#4fd1a0;--bad:#ff8a73}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--fb)}
+main{max-width:1080px;margin:0 auto;padding:28px 18px 64px}
+h1{font:800 clamp(30px,6vw,52px)/1.05 var(--fh);letter-spacing:-.02em;margin:0 0 14px;max-width:12em}
+.nav{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:20px}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;color:var(--mute);font:600 14px var(--fb);padding:8px 16px;border-radius:999px;cursor:pointer}
+.seg button.on{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:22px}
+.sum div{border-left:3px solid var(--gold);padding:2px 0 2px 12px}
+.sum b{display:block;font:700 28px var(--fh)}.sum span{color:var(--mute);font-size:14px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:10px}
+.card header{display:flex;align-items:center;gap:8px}
+.code{font:700 20px var(--fh);width:100%;min-width:0;border:0;background:none;color:var(--ink);padding:0}
+label{color:var(--mute);font-size:13px;display:flex;align-items:center;gap:4px;white-space:nowrap}
+input,select{font:500 15px var(--fb);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 8px;width:100%;min-width:0}
+.cr{width:58px}.mx{width:52px;padding:3px 5px}
+.row{display:grid;grid-template-columns:78px repeat(3,1fr);gap:6px;align-items:center;color:var(--mute);font-size:13px}
+.row.two{grid-template-columns:1fr 90px}
+.x{border:0;background:none;color:var(--mute);font-size:22px;cursor:pointer;line-height:1}.x:hover{color:var(--bad)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1px solid var(--line);background:none;color:var(--ink);font:600 13px var(--fb);padding:5px 10px;border-radius:8px;cursor:pointer}
+.chips button.on{background:var(--acc);color:var(--accT);border-color:var(--acc)}
+.out{border-top:1px dashed var(--line);padding-top:12px}
+.need{display:flex;align-items:baseline;gap:8px}.need b{font:800 44px/1 var(--fh);letter-spacing:-.03em}.need span{color:var(--mute);font-size:14px}
+.bar{height:8px;background:var(--bg);border-radius:9px;margin:10px 0 8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);border-radius:9px;transition:width .35s}
+.out.easy .bar i,.out.done .bar i{background:var(--ok)}.out.hard .bar i{background:var(--gold)}.out.over .bar i{background:var(--bad)}
+.st{margin:0;font-weight:600;font-size:14px}
+blockquote{margin:10px 0 0;font:500 15px/1.5 var(--fh);color:var(--ink)}
+cite{display:block;font:400 13px var(--fb);color:var(--mute);margin-top:3px}
+.add{display:flex;gap:8px;margin-top:18px;max-width:340px}
+.add button{border:0;background:var(--acc);color:var(--accT);font:600 14px var(--fb);border-radius:8px;padding:0 16px;cursor:pointer}
+.empty{color:var(--mute)}
+.bad{border-color:var(--bad)}
+.help{border:1.5px solid var(--gold);background:none;color:var(--ink);font:600 14px var(--fb);padding:8px 16px;border-radius:999px;cursor:pointer;margin-bottom:22px;display:inline-flex;gap:8px;align-items:center}
+.help:hover{background:var(--gold);color:var(--bg)}
+.ov{position:fixed;inset:0;background:rgba(8,14,26,.6);display:none;align-items:flex-start;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 16px) 14px 16px;z-index:20;overflow:auto}
+.ov.on{display:flex}
+.pop{background:var(--card);border-radius:var(--r);border-top:5px solid var(--gold);max-width:620px;width:100%;padding:20px 20px 22px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.pop h2{font:800 26px/1.15 var(--fh);margin:0;letter-spacing:-.01em}
+.bn{font-family:'Hind Siliguri',var(--fb)}
+.pop .sub{color:var(--mute);margin:2px 0 14px;font-size:15px}
+.pop ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.pop li{border-left:3px solid var(--acc);padding-left:12px}
+.pop li b{font:700 15px var(--fh)}
+.pop li p{margin:1px 0 0;font-size:14.5px;line-height:1.45}
+.pop li .bn{color:var(--mute);font-size:15.5px}
+.pop .go{margin-top:18px;width:100%;border:0;background:var(--acc);color:var(--accT);font:600 15px var(--fb);padding:11px;border-radius:10px;cursor:pointer}
+.foot{text-align: center; font-family:'Hind Siliguri',var(--fb);}
+</style>
+</head>
+<body>
+<main>
+<h1>Conquering the Semester Final</h1>
+<button class="help" id="help">How to use this <span class="bn">· কীভাবে ব্যবহার করবেন</span></button>
+<div class="nav"><div class="seg" id="yr"></div><div class="seg" id="sm"></div></div>
+<div class="sum" id="sum"></div>
+<div id="grid"></div>
+<div class="add"><input id="nc" placeholder="Add subject, e.g. CSE-1201" maxlength="14"><button id="na">Add</button></div>
+</main>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="pt"><div class="pop">
+<h2 id="pt">Know your number before the exam does.</h2>
+<h2 class="bn" style="font-size:21px;font-weight:600">পরীক্ষার আগেই জেনে নিন আপনার লক্ষ্য।</h2>
+<p class="sub">Five minutes here can shape your whole final.<br><span class="bn">এখানে পাঁচ মিনিট সময় দিলেই ফাইনালের পথ পরিষ্কার হয়ে যাবে।</span></p>
+<ul>
+<li><b>Year &amp; Semester</b><p>Pick your term and its subjects open up.</p><p class="bn">বর্ষ ও সেমিস্টার বেছে নিন, সেই সেমিস্টারের বিষয়গুলো সামনে চলে আসবে।</p></li>
+<li><b>CT boxes</b><p>Type each CT mark and set its full marks, so your progress is counted fairly.</p><p class="bn">প্রতিটি সিটির নম্বর ও পূর্ণমান লিখুন, ফলে হিসাব হবে একদম সঠিক।</p></li>
+<li><b>Attendance mark</b><p>Add your attendance out of 10. Every mark here is one less to chase in the final.</p><p class="bn">উপস্থিতির নম্বর (১০-এর মধ্যে) দিন। এখানে পাওয়া প্রতিটি নম্বর ফাইনালের চাপ কমায়।</p></li>
+<li><b>CT formula menu</b><p>Choose how your teacher counts CTs: average, best 2, or write your own.</p><p class="bn">শিক্ষক যেভাবে সিটি গণনা করেন তা বেছে নিন: গড়, সেরা দুটি, বা নিজের সূত্র।</p></li>
+<li><b>Grade buttons (A+ to D)</b><p>Choose the grade you want. The big number shows exactly what you need out of 60 in the final.</p><p class="bn">যে গ্রেড চান সেটি চাপুন। বড় সংখ্যাটি দেখাবে ৬০ নম্বরের ফাইনালে ঠিক কত পেতে হবে।</p></li>
+<li><b>Cr box</b><p>Set each subject’s credit to get a true target CGPA at the top.</p><p class="bn">প্রতিটি বিষয়ের ক্রেডিট দিন, উপরে সঠিক টার্গেট CGPA দেখতে পাবেন।</p></li>
+<li><b>Add and ×</b><p>Add a new subject, or remove one you don’t need.</p><p class="bn">নতুন বিষয় যোগ করুন, অথবা যেটা দরকার নেই সেটি সরিয়ে দিন।</p></li>
+<!--
+<li><b>Auto-save</b><p>Everything stays in this browser, even after you close it.</p><p class="bn">সব তথ্য এই ব্রাউজারে নিজে থেকেই সেভ থাকে, বন্ধ করলেও হারাবে না।</p></li>
+-->
+</ul>
+<button class="go" id="go">Start climbing <span class="bn">· শুরু করুন</span></button>
+</div></div>
+<div class="foot">&copy Ratul All Right Reserved 2026</div>
+<script>
+// ---------- CONFIG (edit here) ----------
+const KEY='csf-v1';
+const GRADES=[['A+',80,4],['A',75,3.75],['A-',70,3.5],['B+',65,3.25],['B',60,3],['B-',55,2.75],['C+',50,2.5],['C',45,2.25],['D',40,2]];
+const FORMULAS={avg:['Average of 3 CTs','avg(a,b,c)/m*30'],best2:['Best 2 of 3 CTs','best2(a,b,c)/m*30'],custom:['Custom formula','']};
+const FINAL=60, DEFAULT_SUBJECTS=[['CSE-1101',3],['CSE-1102',1.5],['EEE-1103',3],['EEE-1104',1.5],['PHY-1105',3],['MATH-1107',3],['CHEM-1109',3],['ELT-1111',1.5]];
+const QUOTES={
+ done:[['We are what we repeatedly do. Excellence, then, is not an act but a habit.','Will Durant, The Story of Philosophy'],['Quality is never an accident; it is always the result of intelligent effort.','John Ruskin']],
+ easy:[['The secret of getting ahead is getting started.','Mark Twain'],['Well begun is half done.','Aristotle, Politics']],
+ mid:[['Focus on being productive instead of busy.','Tim Ferriss, The 4-Hour Workweek'],['Don’t watch the clock; do what it does. Keep going.','Sam Levenson']],
+ hard:[['Amateurs sit and wait for inspiration; the rest of us just get up and go to work.','Stephen King, On Writing'],['You don’t have to be great to start, but you have to start to be great.','Zig Ziglar']],
+ over:[['It does not matter how slowly you go as long as you do not stop.','Confucius'],['Small deeds done are better than great deeds planned.','Peter Marshall']]};
+// ---------- STATE ----------
+const mk=([code,cr])=>({code,cr,max:20,ct:['','',''],att:'',f:'avg',x:'avg(a,b,c)/m*30',t:'A+'});
+let S={y:1,s:1,d:{'1-1':DEFAULT_SUBJECTS.map(mk)}};
+try{const r=localStorage.getItem(KEY);if(r)S=JSON.parse(r)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const list=()=>S.d[S.y+'-'+S.s]||(S.d[S.y+'-'+S.s]=[]);
+const esc=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// ---------- MATH ----------
+// Formula helpers: usable inside custom formulas. Non-numbers are ignored.
+const nums=a=>a.filter(v=>typeof v==='number'&&isFinite(v));
+const sumOf=a=>a.reduce((x,y)=>x+y,0);
+const H={
+ min:(...a)=>Math.min(...nums(a)),
+ max:(...a)=>Math.max(...nums(a)),
+ avg:(...a)=>{a=nums(a);return sumOf(a)/a.length},
+ best2:(...a)=>{a=nums(a).sort((x,y)=>y-x).slice(0,2);return sumOf(a)/a.length}
+};
+function ctMarks(s){
+ const v=s.ct.map(n=>+n||0),m=+s.max||20,e=s.f==='custom'?s.x:FORMULAS[s.f][1];
+ try{const r=new Function('a','b','c','m','min','max','avg','best2','return '+e)(v[0],v[1],v[2],m,H.min,H.max,H.avg,H.best2);return isFinite(r)?Math.max(0,Math.min(30,r)):null}catch(err){return null}
+}
+const gp=t=>(GRADES.find(g=>g[0]===t)||GRADES[0]);
+function calc(s){
+ const ct=ctMarks(s),att=Math.max(0,Math.min(10,+s.att||0));
+ if(ct===null)return{err:1};
+ const need=gp(s.t)[1]-ct-att,
+  k=need<=0?'done':need<=FINAL*.55?'easy':need<=FINAL*.7?'mid':need<=FINAL*.85?'hard':need<=FINAL?'hard':'over';
+ return{ct,att,need,k};
+}
+// ---------- RENDER ----------
+function nav(){
+ $('yr').innerHTML=[1,2,3,4].map(y=>`<button data-y="${y}" class="${y==S.y?'on':''}">Year ${y}</button>`).join('');
+ $('sm').innerHTML=[1,2].map(n=>`<button data-s="${n}" class="${n==S.s?'on':''}">${n==1?'1st':'2nd'} Semester</button>`).join('');
+}
+function card(s,i){
+ return `<article class="card" data-i="${i}">
+ <header><input class="code" data-k="code" value="${esc(s.code)}" aria-label="Subject code"><label>Cr<input class="cr" data-k="cr" type="number" step=".25" value="${s.cr}"></label><button class="x" data-del title="Remove">×</button></header>
+ <div class="row"><span>CT /<input class="mx" data-k="max" type="number" value="${s.max}"></span>${[0,1,2].map(j=>`<input data-ct="${j}" type="number" inputmode="decimal" placeholder="CT${j+1}" value="${esc(s.ct[j])}">`).join('')}</div>
+ <div class="row two"><span>Attendance mark (of 10)</span><input data-k="att" type="number" inputmode="decimal" max="10" value="${esc(s.att)}"></div>
+ <select data-k="f" aria-label="CT formula">${Object.entries(FORMULAS).map(([k,v])=>`<option value="${k}"${k==s.f?' selected':''}>${v[0]}</option>`).join('')}</select>
+ ${s.f==='custom'?`<input data-k="x" value="${esc(s.x)}" placeholder="e.g. best2(a,b,c)/m*30"><small style="color:var(--mute);font-size:12px">a, b, c = your CTs · m = CT full marks · min() max() avg() best2() · result must be out of 30</small>`:''}
+ <div class="chips">${GRADES.map(g=>`<button data-t="${g[0]}" class="${g[0]==s.t?'on':''}">${g[0]}</button>`).join('')}</div>
+ <div class="out"></div></article>`;
+}
+function paint(el){
+ const s=list()[el.dataset.i],r=calc(s),o=el.querySelector('.out'),fx=el.querySelector('[data-k=x]');
+ if(fx)fx.classList.toggle('bad',!!r.err);
+ if(r.err){o.className='out';o.innerHTML='<p class="st">Fix the formula to see your target.</p>';return}
+ const n=Math.max(0,r.need),q=QUOTES[r.k],pick=q[(new Date().getDate()+(+el.dataset.i))%q.length];
+ const msg={done:`${s.t} is already secured. Write the final to protect it.`,easy:`Within reach. Steady revision gets you ${s.t}.`,mid:`Solid push needed: ${(n/FINAL*100).toFixed(0)}% of the final.`,hard:`A stretch, but alive. Every mark counts now.`,over:`${s.t} is out of range. Pick ${GRADES.find(g=>g[1]-r.ct-r.att<=FINAL)?.[0]||'D'} or lower and own it.`}[r.k];
+ o.className='out '+r.k;
+ o.innerHTML=`<div class="need"><b>${n.toFixed(1)}</b><span>of ${FINAL} needed in the final</span></div><div class="bar"><i style="width:${Math.min(100,n/FINAL*100)}%"></i></div><p class="st">${msg}</p><blockquote>“${pick[0]}”<cite>${pick[1]}</cite></blockquote>`;
+}
+function summary(){
+ const L=list();if(!L.length){$('sum').innerHTML='';return}
+ let cr=0,pts=0,hardest=null,hn=-1,tot=0;
+ L.forEach(s=>{const r=calc(s);cr+=+s.cr||0;pts+=gp(s.t)[2]*(+s.cr||0);if(!r.err){const n=Math.max(0,r.need);tot+=n;if(n>hn){hn=n;hardest=s.code}}});
+ $('sum').innerHTML=`<div><b>${cr?(pts/cr).toFixed(2):'0.00'}</b><span>Target CGPA</span></div><div><b>${(tot/L.length).toFixed(1)}/${FINAL}</b><span>Average final mark needed</span></div><div><b>${esc(hardest||'-')}</b><span>Needs the most from you</span></div>`;
+}
+function render(){
+ nav();const L=list();
+ $('grid').innerHTML=L.length?L.map(card).join(''):'<p class="empty">No subjects here yet. Add your first one below.</p>';
+ document.querySelectorAll('.card').forEach(paint);summary();save();
+}
+// ---------- EVENTS ----------
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.y){S.y=+b.dataset.y;render()}
+ else if(b.dataset.s){S.s=+b.dataset.s;render()}
+ else if(b.id==='na')add();
+ else{const c=b.closest('.card');if(!c)return;const L=list(),i=+c.dataset.i;
+  if(b.dataset.t){L[i].t=b.dataset.t;render()}else if('del' in b.dataset){L.splice(i,1);render()}}
+});
+$('nc').addEventListener('keydown',e=>{if(e.key==='Enter')add()});
+function add(){const v=$('nc').value.trim();if(!v)return;list().push(mk([v.toUpperCase(),3]));$('nc').value='';render()}
+$('grid').addEventListener('input',e=>{
+ const c=e.target.closest('.card');if(!c)return;const s=list()[c.dataset.i],t=e.target;
+ if(t.dataset.ct!==undefined)s.ct[t.dataset.ct]=t.value;else if(t.dataset.k)s[t.dataset.k]=t.value;
+ save();if(t.dataset.k!=='code'&&t.dataset.k!=='f')paint(c);summary();
+});
+$('grid').addEventListener('change',e=>{if(e.target.dataset.k==='f')render()});
+// ---------- GUIDE POPUP ----------
+const guide=on=>{$('ov').classList.toggle('on',on);if(on)$('go').focus();else $('help').focus()};
+$('help').onclick=()=>guide(true);$('go').onclick=()=>guide(false);
+$('ov').addEventListener('click',e=>{if(e.target.id==='ov')guide(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')guide(false)});
+try{if(!localStorage.getItem('csf-seen')){localStorage.setItem('csf-seen','1');guide(true)}}catch(e){}
+render();
+</script>
+</body>
+</html>
